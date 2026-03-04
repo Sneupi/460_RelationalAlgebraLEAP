@@ -1,0 +1,8 @@
+k1 = select (event) (enote='Born')
+k2 = project (k1) (f#)
+k3 = select (event) (enote='Swimming')
+k4 = project (k3) (f#)
+k5 = (k2) difference (k4)
+k6 = join (k5) (fish) (k5.f#=fish.fno)
+k7 = project (k6) (fname)
+display k7

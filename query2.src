@@ -1,0 +1,3 @@
+b1 = select (tank) (tname='lagoon')
+b2 = project (b1) (tcolor)
+display b2

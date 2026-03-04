@@ -1,0 +1,335 @@
+Script started on 2026-03-04 01:12:20-07:00 [TERM="xterm-256color" TTY="/dev/pts/7" COLUMNS="194" LINES="53"]
+[?2004hvenegasg1@lectura:~/460/hw2$ ./auto.sh 
+[?2004l[H[2J[3Jrm -r ~/leap
+cd ~
+(echo "/home/cs460/spring26/leap"; echo "") | /home/cs460/spring26/leap/scripts/users/leapinstall
+Enter the LEAP installation source directory:
+Enter leap target directory [/home/venegasg1/leap]
+Created Directory: /home/venegasg1/leap
+Copying files, Please wait
+Completed.
+cp query*.src ~/leap/database/aquarium/source
+
+QUERY 1
+
+a1 = select (fish) (fcolor='red')
+a2 = project (a1) (fname)
+display a2
+QUERY 2
+
+b1 = select (tank) (tname='lagoon')
+b2 = project (b1) (tcolor)
+display b2
+QUERY 3
+
+c1 = project (species) (sname)
+c2 = project (tank) (tname)
+c3 = (c1) product (c2)
+display c3
+QUERY 4
+
+d1 = select (species) (sname='shark')
+d2 = (fish) product (d1)
+d3 = select (d2) (s#=sno)
+d4 = project (d3) (fcolor)
+display d4
+QUERY 5
+
+e1 = select (species) (sname='shark')
+e2 = join (fish) (e1) (fish.s#=e1.sno)
+e3 = project (e2) (fcolor)
+display e3
+QUERY 6
+
+f1 = select (species) (sname='shark')
+f2 = select (tank) (tname='cesspool')
+f3 = join (fish) (f1) (fish.s#=f1.sno)
+f4 = join (f3) (f2) (f3.t#=f2.tno)
+f5 = project (f4) (fname)
+display f5
+QUERY 7
+
+g1 = project (species) (sname)
+g2 = project (tank) (tname)
+g3 = project (fish) (fname)
+g4 = (g1) union (g2)
+g5 = (g4) union (g3)
+display g5
+QUERY 8
+
+h1 = select (tank) (tname='puddle')
+h2 = join (fish) (h1) (fish.t#=h1.tno)
+h3 = join (h2) (species) (h2.s#=species.sno)
+h4 = project (h3) (sname)
+display h4
+QUERY 9
+
+i1 = select (species) (sname='shark')
+i2 = join (fish) (i1) (fish.s#=i1.sno)
+i3 = project (i2) (t#)
+i4 = join (fish) (i3) (fish.t#=i3.t#)
+i5 = join (i4) (species) (i4.s#=species.sno)
+i6 = project (i5) (sname)
+display i6
+QUERY 10
+
+j1 = select (event) (enote='Born')
+j2 = project (j1) (f#)
+j3 = select (event) (enote='Swimming')
+j4 = project (j3) (f#)
+j5 = (j2) intersect (j4)
+j6 = join (j5) (fish) (j5.f#=fish.fno)
+j7 = project (j6) (fname)
+display j7
+
+QUERY 11
+
+k1 = select (event) (enote='Born')
+k2 = project (k1) (f#)
+k3 = select (event) (enote='Swimming')
+k4 = project (k3) (f#)
+k5 = (k2) difference (k4)
+k6 = join (k5) (fish) (k5.f#=fish.fno)
+k7 = project (k6) (fname)
+display k7
+
+QUERY 12
+
+l1 = select (tank) (tcolor='green')
+l2 = project (l1) (tno)
+l3 = select (species) (sfood='herring')
+l4 = project (l3) (sno, sname)
+l5 = join (fish) (l2) (fish.t#=l2.tno)
+l6 = join (l5) (l4) (l5.s#=l4.sno)
+
+l7 = project (l6) (sno, tno)
+l8 = project (l7) (sno)
+l9 = (l8) product (l2)
+l10 = project (l9) (sno, tno)
+l11 = (l10) difference (l7)
+l12 = project (l11) (sno)
+l13 = (l8) difference (l12)
+l14 = join (l13) (species) (l13.sno=species.sno)
+l15 = project (l14) (sname)
+
+display l15LEAP RDBMS 1.2.6.1 - An extensible and free RDBMS
+Copyright (C) 1995-2004 Richard Leyton.
+
+LEAP comes with ABSOLUTELY NO WARRANTY; for details type "warranty".
+This is free software, and you are welcome to redistribute it
+under certain conditions; type "copying" for details.
+
+[NON-FATAL] #2 - Error opening file [./configs/vars].
+Message: No variables set!
+Message: Directory specified [./] not valid. Trying [../]
+Message: Debug level set to: 0
+Message: Minimum debug level set to: 0
+Message: Variables are now set.
+Message: Applying command line options...
+Message: Completed application of command line options...
+Message: LEAP is starting...
+Message: Opening the [tempdb] database...
+Message: Creating hash table for [zzbfbv].
+Message: Opening the [master] database...
+Message: Opening the [user] database...
+Message: Startup sequence initiated.
+Message: Sourcing startup.src in master
+[user] :-) 
+Message: Sourcing open.src in user
+[user] :-) [user] :-) 
+[user] :-) Resetting all updated flags: Done.
+Updating hash tables: leapattributes leaprel leapscripts leaptypes relship 
+Message: Opening the [aquarium] database...
+[aquarium] :-) [aquarium] :-) 
+[aquarium] :-) [aquarium] :-) a1 = select (fish) (fcolor='red')
+[aquarium] :-) a2 = project (a1) (fname)
+[aquarium] :-) display a2fname      
+---------- 
+albert     
+george     
+jill       
+kilroy     
+[aquarium] :-) Message: Relation a2 returned.
+
+[aquarium] :-) [aquarium] :-) b1 = select (tank) (tname='lagoon')
+[aquarium] :-) b2 = project (b1) (tcolor)
+[aquarium] :-) display b2tcolor 
+------ 
+red    
+green  
+[aquarium] :-) Message: Relation b2 returned.
+
+[aquarium] :-) [aquarium] :-) c1 = project (species) (sname)
+[aquarium] :-) c2 = project (tank) (tname)
+[aquarium] :-) c3 = (c1) product (c2)
+[aquarium] :-) display c3sname      tname      
+---------- ---------- 
+dolphin    puddle     
+dolphin    cesspool   
+dolphin    lagoon     
+dolphin    beach      
+shark      puddle     
+shark      cesspool   
+shark      lagoon     
+shark      beach      
+guppy      puddle     
+guppy      cesspool   
+guppy      lagoon     
+guppy      beach      
+[aquarium] :-) Message: Relation c3 returned.
+
+[aquarium] :-) [aquarium] :-) d1 = select (species) (sname='shark')
+[aquarium] :-) d2 = (fish) product (d1)
+[aquarium] :-) d3 = select (d2) (s#=sno)
+[aquarium] :-) d4 = project (d3) (fcolor)
+[aquarium] :-) display d4fcolor 
+------ 
+white  
+orange 
+blue   
+purple 
+red    
+[aquarium] :-) Message: Relation d4 returned.
+
+[aquarium] :-) [aquarium] :-) e1 = select (species) (sname='shark')
+[aquarium] :-) e2 = join (fish) (e1) (fish.s#=e1.sno)
+[aquarium] :-) e3 = project (e2) (fcolor)
+[aquarium] :-) display e3fcolor 
+------ 
+white  
+orange 
+blue   
+purple 
+red    
+[aquarium] :-) Message: Relation e3 returned.
+
+[aquarium] :-) [aquarium] :-) f1 = select (species) (sname='shark')
+[aquarium] :-) f2 = select (tank) (tname='cesspool')
+[aquarium] :-) f3 = join (fish) (f1) (fish.s#=f1.sno)
+[aquarium] :-) f4 = join (f3) (f2) (f3.t#=f2.tno)
+[aquarium] :-) f5 = project (f4) (fname)
+[aquarium] :-) display f5fname      
+---------- 
+killer     
+charlie    
+bonnie     
+darron     
+elsie      
+george     
+[aquarium] :-) Message: Relation f5 returned.
+
+[aquarium] :-) [aquarium] :-) g1 = project (species) (sname)
+[aquarium] :-) g2 = project (tank) (tname)
+[aquarium] :-) g3 = project (fish) (fname)
+[aquarium] :-) g4 = (g1) union (g2)
+[aquarium] :-) g5 = (g4) union (g3)
+[aquarium] :-) display g5fname      
+---------- 
+dolphin    
+shark      
+guppy      
+puddle     
+cesspool   
+lagoon     
+beach      
+charlie    
+flipper    
+killer     
+albert     
+bonnie     
+cory       
+darron     
+elsie      
+fran       
+george     
+helen      
+indira     
+jill       
+kilroy     
+laura      
+maureen    
+[aquarium] :-) Message: Relation g5 returned.
+
+[aquarium] :-) [aquarium] :-) h1 = select (tank) (tname='puddle')
+[aquarium] :-) h2 = join (fish) (h1) (fish.t#=h1.tno)
+[aquarium] :-) h3 = join (h2) (species) (h2.s#=species.sno)
+[aquarium] :-) h4 = project (h3) (sname)
+[aquarium] :-) display h4sname      
+---------- 
+dolphin    
+guppy      
+[aquarium] :-) Message: Relation h4 returned.
+
+[aquarium] :-) [aquarium] :-) i1 = select (species) (sname='shark')
+[aquarium] :-) i2 = join (fish) (i1) (fish.s#=i1.sno)
+[aquarium] :-) i3 = project (i2) (t#)
+[aquarium] :-) i4 = join (fish) (i3) (fish.t#=i3.t#)
+[aquarium] :-) i5 = join (i4) (species) (i4.s#=species.sno)
+[aquarium] :-) i6 = project (i5) (sname)
+[aquarium] :-) display i6sname      
+---------- 
+guppy      
+dolphin    
+shark      
+[aquarium] :-) Message: Relation i6 returned.
+
+[aquarium] :-) [aquarium] :-) j1 = select (event) (enote='Born')
+[aquarium] :-) j2 = project (j1) (f#)
+[aquarium] :-) j3 = select (event) (enote='Swimming')
+[aquarium] :-) j4 = project (j3) (f#)
+[aquarium] :-) j5 = (j2) intersect (j4)
+[aquarium] :-) j6 = join (j5) (fish) (j5.f#=fish.fno)
+[aquarium] :-) j7 = project (j6) (fname)
+[aquarium] :-) display j7
+fname      
+---------- 
+flipper    
+[aquarium] :-) Message: Relation j7 returned.
+
+[aquarium] :-) [aquarium] :-) k1 = select (event) (enote='Born')
+[aquarium] :-) k2 = project (k1) (f#)
+[aquarium] :-) k3 = select (event) (enote='Swimming')
+[aquarium] :-) k4 = project (k3) (f#)
+[aquarium] :-) k5 = (k2) difference (k4)
+[aquarium] :-) k6 = join (k5) (fish) (k5.f#=fish.fno)
+[aquarium] :-) k7 = project (k6) (fname)
+[aquarium] :-) display k7
+fname      
+---------- 
+albert     
+indira     
+jill       
+laura      
+maureen    
+[aquarium] :-) Message: Relation k7 returned.
+
+[aquarium] :-) [aquarium] :-) l1 = select (tank) (tcolor='green')
+[aquarium] :-) l2 = project (l1) (tno)
+[aquarium] :-) l3 = select (species) (sfood='herring')
+[aquarium] :-) l4 = project (l3) (sno, sname)
+[aquarium] :-) l5 = join (fish) (l2) (fish.t#=l2.tno)
+[aquarium] :-) l6 = join (l5) (l4) (l5.s#=l4.sno)
+[aquarium] :-) [aquarium] :-) l7 = project (l6) (sno, tno)
+[aquarium] :-) l8 = project (l7) (sno)
+[aquarium] :-) l9 = (l8) product (l2)
+[aquarium] :-) l10 = project (l9) (sno, tno)
+[aquarium] :-) l11 = (l10) difference (l7)
+[aquarium] :-) l12 = project (l11) (sno)
+[aquarium] :-) l13 = (l8) difference (l12)
+[aquarium] :-) l14 = join (l13) (species) (l13.sno=species.sno)
+[aquarium] :-) l15 = project (l14) (sname)
+[aquarium] :-) [aquarium] :-) display l15sname      
+---------- 
+dolphin    
+[aquarium] :-) Message: Relation l15 returned.
+
+[aquarium] :-) Message: Closing [aquarium] database.
+Resetting all updated flags: Done.
+Updating hash tables: a1* a2* b1* b2* c1* c2* c3* d1* d2* d3* d4* e1* e2* e3* event f1* f2* f3* f4* f5* fish g1* g2* g3* g4* g5* h1* h2* h3* h4* i1* i2* i3* i4* i5* i6* j1* j2* j3* j4* j5* j6* j7* k1* k2* k3* k4* k5* k6* k7* l1* l10* l11* l12* l13* l14* l15* l2* l3* l4* l5* l6* l7* l8* l9* leapattributes leaprel leapscripts leaptypes relship species tank 
+double free or corruption (!prev)
+./auto.sh: line 33: 3299367 Done                    ( echo "use aquarium"; echo "@ query1"; echo "@ query2"; echo "@ query3"; echo "@ query4"; echo "@ query5"; echo "@ query6"; echo "@ query7"; echo "@ query8"; echo "@ query9"; echo "@ query10"; echo "@ query11"; echo "@ query12"; echo "exit" )
+     3299368 Aborted                 (core dumped) | ./leap
+[?2004hvenegasg1@lectura:~/460/hw2$ exit
+[?2004lexit
+
+Script done on 2026-03-04 01:13:15-07:00 [COMMAND_EXIT_CODE="0"]

@@ -1,0 +1,7 @@
+i1 = select (species) (sname='shark')
+i2 = join (fish) (i1) (fish.s#=i1.sno)
+i3 = project (i2) (t#)
+i4 = join (fish) (i3) (fish.t#=i3.t#)
+i5 = join (i4) (species) (i4.s#=species.sno)
+i6 = project (i5) (sname)
+display i6

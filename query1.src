@@ -1,0 +1,3 @@
+a1 = select (fish) (fcolor='red')
+a2 = project (a1) (fname)
+display a2

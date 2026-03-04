@@ -1,0 +1,6 @@
+g1 = project (species) (sname)
+g2 = project (tank) (tname)
+g3 = project (fish) (fname)
+g4 = (g1) union (g2)
+g5 = (g4) union (g3)
+display g5

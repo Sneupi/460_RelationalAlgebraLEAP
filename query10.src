@@ -1,0 +1,8 @@
+j1 = select (event) (enote='Born')
+j2 = project (j1) (f#)
+j3 = select (event) (enote='Swimming')
+j4 = project (j3) (f#)
+j5 = (j2) intersect (j4)
+j6 = join (j5) (fish) (j5.f#=fish.fno)
+j7 = project (j6) (fname)
+display j7

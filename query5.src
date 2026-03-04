@@ -1,0 +1,4 @@
+e1 = select (species) (sname='shark')
+e2 = join (fish) (e1) (fish.s#=e1.sno)
+e3 = project (e2) (fcolor)
+display e3

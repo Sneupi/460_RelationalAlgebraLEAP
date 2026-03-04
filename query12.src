@@ -1,0 +1,18 @@
+l1 = select (tank) (tcolor='green')
+l2 = project (l1) (tno)
+l3 = select (species) (sfood='herring')
+l4 = project (l3) (sno, sname)
+l5 = join (fish) (l2) (fish.t#=l2.tno)
+l6 = join (l5) (l4) (l5.s#=l4.sno)
+
+l7 = project (l6) (sno, tno)
+l8 = project (l7) (sno)
+l9 = (l8) product (l2)
+l10 = project (l9) (sno, tno)
+l11 = (l10) difference (l7)
+l12 = project (l11) (sno)
+l13 = (l8) difference (l12)
+l14 = join (l13) (species) (l13.sno=species.sno)
+l15 = project (l14) (sname)
+
+display l15

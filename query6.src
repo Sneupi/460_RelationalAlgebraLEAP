@@ -1,0 +1,6 @@
+f1 = select (species) (sname='shark')
+f2 = select (tank) (tname='cesspool')
+f3 = join (fish) (f1) (fish.s#=f1.sno)
+f4 = join (f3) (f2) (f3.t#=f2.tno)
+f5 = project (f4) (fname)
+display f5

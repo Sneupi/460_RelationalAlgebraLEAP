@@ -1,0 +1,5 @@
+d1 = select (species) (sname='shark')
+d2 = (fish) product (d1)
+d3 = select (d2) (s#=sno)
+d4 = project (d3) (fcolor)
+display d4

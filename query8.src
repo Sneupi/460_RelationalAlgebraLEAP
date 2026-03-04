@@ -1,0 +1,5 @@
+h1 = select (tank) (tname='puddle')
+h2 = join (fish) (h1) (fish.t#=h1.tno)
+h3 = join (h2) (species) (h2.s#=species.sno)
+h4 = project (h3) (sname)
+display h4

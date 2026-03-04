@@ -1,0 +1,4 @@
+c1 = project (species) (sname)
+c2 = project (tank) (tname)
+c3 = (c1) product (c2)
+display c3
